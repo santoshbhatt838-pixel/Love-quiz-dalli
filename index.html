@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Question For You ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&display=swap');
+    
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #ffe4e6 0%, #fbcfe8 50%, #f472b6 100%);
+      overflow: hidden;
+    }
+
+    .font-cute {
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Floating background hearts animation */
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .heart-particle {
+      position: absolute;
+      color: rgba(244, 63, 94, 0.4);
+      animation: floatUp 6s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Pulse animation for buttons */
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 20px 35px -5px rgba(244, 63, 94, 0.6); }
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative px-4">
+
+  <div id="heartsContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+  <main id="card" class="relative z-10 w-full max-w-md bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-2xl border-4 border-rose-200 text-center transition-all duration-500 transform">
+    
+    <div id="step1" class="space-y-6">
+      <div class="text-6xl animate-bounce">🥺👉👈</div>
+      <h1 class="text-2xl md:text-3xl font-bold text-rose-600 leading-snug">
+        What do you think, am I love you? ❤️
+      </h1>
+
+      <div id="btnContainer" class="relative h-32 w-full flex items-center justify-center gap-4 mt-6">
+        <button id="yesBtnStep1" class="absolute px-8 py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold text-lg rounded-full shadow-lg transition-all duration-150 ease-out z-20">
+          Yes 💕
+        </button>
+
+        <button id="noBtnStep1" class="px-6 py-3 bg-gray-200 hover:bg-rose-100 text-gray-700 hover:text-rose-600 font-semibold text-base rounded-full shadow transition-all duration-200 z-10 border border-gray-300">
+          Definitely No 🙈
+        </button>
+      </div>
+    </div>
+
+    <div id="step2" class="hidden space-y-6">
+      <div class="text-6xl animate-pulse">💔🥺</div>
+      <h1 class="text-2xl md:text-3xl font-bold text-rose-600 leading-snug">
+        Am I always hurt you?
+      </h1>
+
+      <div class="flex items-center justify-center gap-4 mt-6">
+        <button id="yesBtnStep2" class="px-8 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold text-lg rounded-full shadow transition">
+          Yes 😔
+        </button>
+
+        <button id="noBtnStep2" class="px-8 py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold text-lg rounded-full shadow-lg animate-pulse-glow transition transform hover:scale-110">
+          No ❤️
+        </button>
+      </div>
+    </div>
+
+    <div id="step3" class="hidden space-y-6 py-4">
+      <div class="text-7xl animate-bounce">🥰💖🎉</div>
+      <h1 class="text-4xl md:text-5xl font-cute text-rose-600 drop-shadow-md leading-relaxed">
+        Wow I love you beb! 🙈❤️✨
+      </h1>
+      <p class="text-rose-400 font-medium text-lg">Forever & Always 💕</p>
+      
+      <button onclick="location.reload()" class="mt-4 px-6 py-2 text-xs bg-rose-100 hover:bg-rose-200 text-rose-600 rounded-full font-semibold transition">
+        Replay 🔄
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    // Background floating hearts generator
+    const heartsContainer = document.getElementById('heartsContainer');
+    const heartIcons = ['❤️', '💖', '💕', '💗', '🌸', '✨'];
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart-particle';
+      heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+
+    // DOM Elements
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+    const yesBtnStep1 = document.getElementById('yesBtnStep1');
+    const noBtnStep1 = document.getElementById('noBtnStep1');
+    const yesBtnStep2 = document.getElementById('yesBtnStep2');
+    const noBtnStep2 = document.getElementById('noBtnStep2');
+    const btnContainer = document.getElementById('btnContainer');
+
+    // Runaway "Yes" Button Logic for Step 1
+    function moveYesButton() {
+      const containerRect = btnContainer.getBoundingClientRect();
+      const btnRect = yesBtnStep1.getBoundingClientRect();
+
+      // Calculate maximum allowed coordinates inside container/window
+      const maxX = window.innerWidth < 640 ? 120 : 180;
+      const maxY = 80;
+
+      const randomX = (Math.random() - 0.5) * maxX * 2;
+      const randomY = (Math.random() - 0.5) * maxY * 2;
+
+      yesBtnStep1.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    // Move on hover (desktop) & touchstart (mobile)
+    yesBtnStep1.addEventListener('mouseenter', moveYesButton);
+    yesBtnStep1.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveYesButton();
+    });
+    yesBtnStep1.addEventListener('click', moveYesButton);
+
+    // Step 1: Click "Definitely No" -> Go to Step 2
+    noBtnStep1.addEventListener('click', () => {
+      step1.classList.add('hidden');
+      step2.classList.remove('hidden');
+    });
+
+    // Step 2: Click "Yes" -> Endless Cute Popups
+    const popups = [
+      "Are you sure? 🥺",
+      "Think again please! 💔",
+      "Sachi ho ta? 🙈",
+      "No thicha na please! 🥺❤️"
+    ];
+    let popupIndex = 0;
+
+    yesBtnStep2.addEventListener('click', () => {
+      alert(popups[popupIndex]);
+      popupIndex = (popupIndex + 1) % popups.length;
+    });
+
+    // Step 2: Click "No" -> Final Celebration
+    noBtnStep2.addEventListener('click', () => {
+      step2.classList.add('hidden');
+      step3.classList.remove('hidden');
+
+      // Trigger Confetti Celebration
+      const duration = 3 * 1000;
+      const animationEnd = Date.now() + duration;
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+      function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now();
+
+        if (timeLeft <= 0) {
+          return clearInterval(interval);
+        }
+
+        const particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+      }, 250);
+    });
+  </script>
+</body>
+</html>
+
+
